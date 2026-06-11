@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn Minigame - Xoay Ô Vuông</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #f4cc64;
+            text-shadow: 0 0 10px #d4af37;
+            font-size: 2.5em;
+        }
+
+        .guide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .guide-section {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #d4b896;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(212, 184, 150, 0.2);
+        }
+
+        .guide-section h2 {
+            color: #f4cc64;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            text-shadow: 0 0 5px #d4af37;
+        }
+
+        .guide-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .guide-section li {
+            padding-left: 30px;
+            position: relative;
+            color: #d4b896;
+            line-height: 1.6;
+            font-size: 1em;
+        }
+
+        .guide-section li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #f4cc64;
+        }
+
+        .map-section {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #d4b896;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(212, 184, 150, 0.2);
+        }
+
+        .map-section h2 {
+            color: #f4cc64;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px #d4af37;
+        }
+
+        .map-image {
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid #d4b896;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(212, 184, 150, 0.3);
+        }
+
+        .play-button {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .play-button a {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #d4af37, #f4cc64);
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .play-button a:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4), 0 0 30px rgba(212, 175, 55, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .guide-content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .guide-section h2 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗺️ Hướng Dẫn Minigame - Xoay Ô Vuông 🗺️</h1>
+
+        <div class="guide-content">
+            <div class="guide-section">
+                <h2>📋 Cách Chơi</h2>
+                <ul>
+                    <li>Bạn là nhân vật nhỏ bắt đầu ở góc trên cùng bên trái</li>
+                    <li>Mục tiêu là đến được "5th Street" ở góc dưới cùng bên phải</li>
+                    <li>Chỉ có thể di chuyển qua các đường đã mở (màu sáng)</li>
+                    <li>Sử dụng phím WASD để di chuyển</li>
+                </ul>
+            </div>
+
+            <div class="guide-section">
+                <h2>🎮 Điều Khiển</h2>
+                <ul>
+                    <li><strong>W</strong> - Di chuyển lên trên</li>
+                    <li><strong>A</strong> - Di chuyển sang trái</li>
+                    <li><strong>S</strong> - Di chuyển xuống dưới</li>
+                    <li><strong>D</strong> - Di chuyển sang phải</li>
+                    <li><strong>Click chuột</strong> - Xoay ô 90 độ</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="map-section">
+            <h2>🎯 Bản Đồ Tham Khảo</h2>
+            <p style="margin-bottom: 20px; color: #d4b896;">Hình ảnh bên dưới cho thấy cách chơi minigame:</p>
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" 
+                 alt="Hướng dẫn" class="map-image"
+                 onerror="this.alt='Bản đồ hướng dẫn - vui lòng bắt đầu trò chơi'">
+            <p style="margin-top: 15px; font-size: 0.9em; color: #9d7e5d;">
+                ✓ Các ô được tô màu xanh/hồng<br>
+                ✓ Đường dẫn là các đoạn sáng bên cạnh ô<br>
+                ✓ Click để xoay ô và tìm đường đến 5th Street
+            </p>
+        </div>
+
+        <div class="play-button">
+            <a href="minigame.html">🎮 Bắt Đầu Chơi 🎮</a>
+        </div>
+    </div>
+</body>
+</html>

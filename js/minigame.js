@@ -194,70 +194,126 @@ class Game {
         svg.setAttribute('viewBox', '0 0 100 100');
         svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
 
+        // Draw background - game-style tile
+        const bg = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+        const gradient = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+        gradient.setAttribute('id', `grad-${tile.x}-${tile.y}`);
+        gradient.setAttribute('x1', '0%');
+        gradient.setAttribute('y1', '0%');
+        gradient.setAttribute('x2', '100%');
+        gradient.setAttribute('y2', '100%');
+        
+        const stop1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+        stop1.setAttribute('offset', '0%');
+        stop1.setAttribute('stop-color', '#4a5f7f');
+        
+        const stop2 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+        stop2.setAttribute('offset', '100%');
+        stop2.setAttribute('stop-color', '#2c3e50');
+        
+        gradient.appendChild(stop1);
+        gradient.appendChild(stop2);
+        bg.appendChild(gradient);
+        svg.appendChild(bg);
+
+        // Main background
+        const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        bgRect.setAttribute('width', '100');
+        bgRect.setAttribute('height', '100');
+        bgRect.setAttribute('fill', `url(#grad-${tile.x}-${tile.y})`);
+        bgRect.setAttribute('stroke', '#d4b896');
+        bgRect.setAttribute('stroke-width', '2');
+        svg.appendChild(bgRect);
+
         // Draw paths based on tile configuration
         const paths = tile.paths;
         const centerX = 50, centerY = 50;
-        const pathLength = 30;
-        const pathWidth = 12;
-
-        // Draw background
-        const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-        bg.setAttribute('width', '100');
-        bg.setAttribute('height', '100');
-        bg.setAttribute('fill', 'none');
-        svg.appendChild(bg);
+        const pathLength = 35;
+        const pathWidth = 14;
+        const pathColor = '#e8d4b8';
+        const pathStroke = '#9d7e5d';
 
         // UP
         if (paths[0]) {
+            const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
             const line = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
             line.setAttribute('x', centerX - pathWidth / 2);
             line.setAttribute('y', centerY - pathLength);
             line.setAttribute('width', pathWidth);
             line.setAttribute('height', pathLength);
-            line.setAttribute('fill', '#00d4ff');
-            svg.appendChild(line);
+            line.setAttribute('fill', pathColor);
+            line.setAttribute('stroke', pathStroke);
+            line.setAttribute('stroke-width', '1');
+            group.appendChild(line);
+            svg.appendChild(group);
         }
 
         // RIGHT
         if (paths[1]) {
+            const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
             const line = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
             line.setAttribute('x', centerX);
             line.setAttribute('y', centerY - pathWidth / 2);
             line.setAttribute('width', pathLength);
             line.setAttribute('height', pathWidth);
-            line.setAttribute('fill', '#00d4ff');
-            svg.appendChild(line);
+            line.setAttribute('fill', pathColor);
+            line.setAttribute('stroke', pathStroke);
+            line.setAttribute('stroke-width', '1');
+            group.appendChild(line);
+            svg.appendChild(group);
         }
 
         // DOWN
         if (paths[2]) {
+            const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
             const line = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
             line.setAttribute('x', centerX - pathWidth / 2);
             line.setAttribute('y', centerY);
             line.setAttribute('width', pathWidth);
             line.setAttribute('height', pathLength);
-            line.setAttribute('fill', '#00d4ff');
-            svg.appendChild(line);
+            line.setAttribute('fill', pathColor);
+            line.setAttribute('stroke', pathStroke);
+            line.setAttribute('stroke-width', '1');
+            group.appendChild(line);
+            svg.appendChild(group);
         }
 
         // LEFT
         if (paths[3]) {
+            const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
             const line = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
             line.setAttribute('x', centerX - pathLength);
             line.setAttribute('y', centerY - pathWidth / 2);
             line.setAttribute('width', pathLength);
             line.setAttribute('height', pathWidth);
-            line.setAttribute('fill', '#00d4ff');
-            svg.appendChild(line);
+            line.setAttribute('fill', pathColor);
+            line.setAttribute('stroke', pathStroke);
+            line.setAttribute('stroke-width', '1');
+            group.appendChild(line);
+            svg.appendChild(group);
         }
 
-        // Center circle
+        // Center connection circle
         const center = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         center.setAttribute('cx', centerX);
         center.setAttribute('cy', centerY);
-        center.setAttribute('r', pathWidth / 2);
-        center.setAttribute('fill', '#00d4ff');
+        center.setAttribute('r', pathWidth / 2 + 1);
+        center.setAttribute('fill', pathColor);
+        center.setAttribute('stroke', pathStroke);
+        center.setAttribute('stroke-width', '1');
         svg.appendChild(center);
+
+        // Add dashed pattern for visual interest
+        const dashes = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dashes.setAttribute('cx', centerX);
+        dashes.setAttribute('cy', centerY);
+        dashes.setAttribute('r', '25');
+        dashes.setAttribute('fill', 'none');
+        dashes.setAttribute('stroke', pathStroke);
+        dashes.setAttribute('stroke-width', '0.5');
+        dashes.setAttribute('stroke-dasharray', '2,2');
+        dashes.setAttribute('opacity', '0.3');
+        svg.appendChild(dashes);
 
         return svg;
     }
